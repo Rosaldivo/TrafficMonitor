@@ -242,10 +242,11 @@ void TaskBarSettingData::ValidVerticalMargin()
 
 void TaskBarSettingData::ValidWindowOffsetTop()
 {
-    if (window_offset_top < -20)
-        window_offset_top = -20;
-    if (window_offset_top > 20)
-        window_offset_top = 20;
+    //任务栏竖直放置时垂直偏移以通知区域为基准，需要较大的取值范围
+    if (window_offset_top < -2000)
+        window_offset_top = -2000;
+    if (window_offset_top > 2000)
+        window_offset_top = 2000;
 }
 
 void TaskBarSettingData::ValidWindowOffsetLeft()
